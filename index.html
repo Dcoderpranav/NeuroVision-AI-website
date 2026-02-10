@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroVision AI | Brain Tumor Detection</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Enhanced Navigation Bar -->
+    <nav class="navbar-enhanced" id="navbar">
+        <div class="nav-container">
+            <!-- Left Side: Bold Brand Logo -->
+            <a href="#home" class="nav-brand-section">
+                <div class="brand-logo-container">
+                    <i class="fas fa-brain brand-logo"></i>
+                </div>
+                <span class="brand-text">NeuroVision AI</span>
+            </a>
+            
+            <!-- Right Side: Elegant Navigation Tabs -->
+            <div class="nav-tabs-container">
+                <ul style="display: flex; gap: 8px; list-style: none; margin: 0; padding: 0;">
+                    <li class="nav-tab">
+                        <a href="#home" class="nav-tab-link active" data-tab="home">
+                            <i class="fas fa-home tab-icon"></i>
+                            <span>Home</span>
+                        </a>
+                    </li>
+                    <li class="nav-tab">
+                        <a href="#tumors" class="nav-tab-link" data-tab="tumors">
+                            <i class="fas fa-stethoscope tab-icon"></i>
+                            <span>Tumor Types</span>
+                        </a>
+                    </li>
+                    <li class="nav-tab">
+                        <a href="#detection" class="nav-tab-link" data-tab="detection">
+                            <i class="fas fa-search tab-icon"></i>
+                            <span>Detection</span>
+                        </a>
+                    </li>
+                    <li class="nav-tab">
+                        <a href="#how-it-works" class="nav-tab-link" data-tab="process">
+                            <i class="fas fa-cogs tab-icon"></i>
+                            <span>Process</span>
+                        </a>
+                    </li>
+                    <li class="nav-tab">
+                        <a href="#about" class="nav-tab-link" data-tab="about">
+                            <i class="fas fa-info-circle tab-icon"></i>
+                            <span>About</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Navigation Menu -->
+        <div class="mobile-nav-menu" id="mobileNavMenu">
+            <ul class="mobile-nav-list">
+                <li class="mobile-nav-item">
+                    <a href="#home" class="mobile-nav-link active" data-tab="home">
+                        <i class="fas fa-home"></i>
+                        <span>Home</span>
+                    </a>
+                </li>
+                <li class="mobile-nav-item">
+                    <a href="#tumors" class="mobile-nav-link" data-tab="tumors">
+                        <i class="fas fa-stethoscope"></i>
+                        <span>Tumor Types</span>
+                    </a>
+                </li>
+                <li class="mobile-nav-item">
+                    <a href="#detection" class="mobile-nav-link" data-tab="detection">
+                        <i class="fas fa-search"></i>
+                        <span>Detection</span>
+                    </a>
+                </li>
+                <li class="mobile-nav-item">
+                    <a href="#how-it-works" class="mobile-nav-link" data-tab="process">
+                        <i class="fas fa-cogs"></i>
+                        <span>Process</span>
+                    </a>
+                </li>
+                <li class="mobile-nav-item">
+                    <a href="#about" class="mobile-nav-link" data-tab="about">
+                        <i class="fas fa-info-circle"></i>
+                        <span>About</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="hero-bg"></div>
+        <div class="container-custom">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="hero-title">"Early detection is the first step toward healing."</h1>
+                    <p class="hero-subtitle">Our AI-powered system analyzes MRI scans with precision, providing healthcare professionals with accurate brain tumor detection tools for timely intervention and treatment planning.</p>
+                    <a href="#detection" class="btn btn-primary-custom">Start Analysis</a>
+                </div>
+                <div class="col-lg-6 mt-5 mt-lg-0">
+                    <div class="hero-image-container">
+                        <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
+                             alt="AI analyzing brain scans" class="hero-image">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tumor Types Section -->
+    <section class="tumor-types-section" id="tumors">
+        <div class="container-custom">
+            <h2 class="section-title">Common Brain Tumor Types</h2>
+            <div class="row g-4">
+                <!-- Glioma -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="tumor-card" onclick="openTumorModal('glioma')">
+                        <div class="tumor-badge">30% of cases</div>
+                        <div class="tumor-image-container">
+                            <img src="https://th.bing.com/th/id/R.632e4d93111bc40714b1302d276ea53c?rik=YP4F%2bYETmhTHYg&riu=http%3a%2f%2fwww.mayoclinic.org%2f-%2fmedia%2fkcms%2fgbs%2fpatient-consumer%2fimages%2f2015%2f03%2f02%2f10%2f52%2fmcdc7_glioma-8col.jpg&ehk=lbsBU1HAyoqan78mwGOMPputpxAuJS3zW%2bxVTFohF9A%3d&risl=&pid=ImgRaw&r=0" 
+                                 alt="Glioma MRI Scan" class="tumor-image">
+                            <div class="tumor-overlay">
+                                <h5 class="text-white mb-1">Click for Details</h5>
+                                <p class="small text-white mb-0">Learn about symptoms & treatment</p>
+                            </div>
+                        </div>
+                        <div class="tumor-content">
+                            <h4 class="tumor-name">Glioma</h4>
+                            <p class="tumor-desc">Tumors arising from glial cells in the brain or spinal cord. Vary from benign to highly malignant.</p>
+                            <div class="tumor-stats">
+                                <span><i class="fas fa-brain me-1"></i> Glial origin</span>
+                                <span><i class="fas fa-tachometer-alt me-1"></i> Varies</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Meningioma -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="tumor-card" onclick="openTumorModal('meningioma')">
+                        <div class="tumor-badge">Often Benign</div>
+                        <div class="tumor-image-container">
+                            <img src="https://www.natural-health-news.com/wp-content/uploads/2015/01/Meningioma.png" 
+                                 alt="Meningioma MRI Scan" class="tumor-image">
+                            <div class="tumor-overlay">
+                                <h5 class="text-white mb-1">Click for Details</h5>
+                                <p class="small text-white mb-0">Learn about symptoms & treatment</p>
+                            </div>
+                        </div>
+                        <div class="tumor-content">
+                            <h4 class="tumor-name">Meningioma</h4>
+                            <p class="tumor-desc">Tumors forming on the membranes covering the brain and spinal cord. Most are non-cancerous.</p>
+                            <div class="tumor-stats">
+                                <span><i class="fas fa-layer-group me-1"></i> Meninges</span>
+                                <span><i class="fas fa-heartbeat me-1"></i> Slow growth</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pituitary Adenoma -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="tumor-card" onclick="openTumorModal('pituitary')">
+                        <div class="tumor-badge">Hormonal Impact</div>
+                        <div class="tumor-image-container">
+                            <img src="https://hypogal.com/wp-content/uploads/2019/07/pituitary-gland-location-.png" 
+                                 alt="Pituitary Adenoma" class="tumor-image">
+                            <div class="tumor-overlay">
+                                <h5 class="text-white mb-1">Click for Details</h5>
+                                <p class="small text-white mb-0">Learn about symptoms & treatment</p>
+                            </div>
+                        </div>
+                        <div class="tumor-content">
+                            <h4 class="tumor-name">Pituitary Adenoma</h4>
+                            <p class="tumor-desc">Tumors in the pituitary gland affecting hormone production. Often treatable with medication.</p>
+                            <div class="tumor-stats">
+                                <span><i class="fas fa-gland me-1"></i> Pituitary</span>
+                                <span><i class="fas fa-balance-scale me-1"></i> Hormonal</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Metastatic -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="tumor-card" onclick="openTumorModal('metastatic')">
+                        <div class="tumor-badge">Secondary</div>
+                        <div class="tumor-image-container">
+                            <img src="https://www.mayoclinic.org/-/media/8059713251524ba6b60a2fb7c7d1a861.jpg" 
+                                 alt="Metastatic Brain Tumor" class="tumor-image">
+                            <div class="tumor-overlay">
+                                <h5 class="text-white mb-1">Click for Details</h5>
+                                <p class="small text-white mb-0">Learn about symptoms & treatment</p>
+                            </div>
+                        </div>
+                        <div class="tumor-content">
+                            <h4 class="tumor-name">Metastatic</h4>
+                            <p class="tumor-desc">Cancer spreading to brain from other organs. Most common brain tumors in adults.</p>
+                            <div class="tumor-stats">
+                                <span><i class="fas fa-lungs me-1"></i> Lung common</span>
+                                <span><i class="fas fa-procedures me-1"></i> Multiple</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upload Section -->
+    <section class="upload-section" id="detection">
+        <div class="container-custom">
+            <div class="upload-card">
+                <div class="upload-icon">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                </div>
+                <h2 class="text-center mb-4">Upload MRI Scan for Analysis</h2>
+                <p class="text-center text-muted mb-4">Upload a T1-weighted brain MRI image in JPG or PNG format for AI-powered tumor detection.</p>
+                
+                <form id="uploadForm" action="/predict" method="POST" enctype="multipart/form-data">
+                    <div class="upload-area" id="dropArea">
+                        <div class="mb-4">
+                            <i class="fas fa-file-medical-alt fa-3x mb-3" style="color: var(--primary);"></i>
+                            <h4>Drag & Drop MRI Scan Here</h4>
+                            <p class="text-muted">or click to select file from your computer</p>
+                        </div>
+                        <input type="file" id="fileInput" name="file" accept="image/*" class="d-none" required>
+                        <button type="button" class="btn btn-primary-custom" id="browseBtn">
+                            <i class="fas fa-folder-open me-2"></i>Select MRI File
+                        </button>
+                    </div>
+                    
+                    <div class="text-center mt-4" id="filePreviewContainer" style="display: none;">
+                        <img id="filePreview" class="file-preview" alt="MRI Scan Preview">
+                        <p class="mt-2" id="fileNameDisplay"></p>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <button type="submit" class="btn btn-primary-custom px-5" id="analyzeBtn">
+                            <i class="fas fa-search me-2"></i>Analyze for Tumor Detection
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container-custom">
+            <h2 class="section-title">How It Works</h2>
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h4>Upload Medical Image</h4>
+                        <p>Medical professionals securely upload anonymized brain MRI scans through our encrypted platform.</p>
+                        <img src="https://www.frontiersin.org/files/Articles/1418280/fncom-18-1418280-HTML-r1/image_m/fncom-18-1418280-g001.jpg" 
+                             class="step-image" alt="Upload Process">
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h4>AI Analysis & Detection</h4>
+                        <p>Our convolutional neural network analyzes the scan for abnormalities and potential tumor indicators.</p>
+                        <img src="https://ariya.ai/wp-content/uploads/2023/12/image-4.png" 
+                             class="step-image" alt="AI Analysis">
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h4>Results & Medical Review</h4>
+                        <p>Detailed analysis report is generated for medical professionals to review and incorporate into diagnosis.</p>
+                        <img src="https://imgcdn.stablediffusionweb.com/2024/11/21/2a325220-ccbf-4eb2-9244-36a5df62ba03.jpg" 
+                             class="step-image" alt="Medical Review">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results-section">
+        <div class="container-custom">
+            <div class="result-card" id="resultCard">
+                <div class="result-header">
+                    <div class="result-icon" id="resultIcon">
+                        <i class="fas fa-stethoscope"></i>
+                    </div>
+                    <div>
+                        <h3>Analysis Results</h3>
+                        <p class="text-muted">AI-Powered Medical Imaging Analysis</p>
+                    </div>
+                </div>
+                
+                <div class="row align-items-center mb-4">
+                    <div class="col-md-6 text-center">
+                        <h5>Uploaded MRI Scan</h5>
+                        <img id="resultImage" class="file-preview" alt="Result MRI Scan">
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-4" style="background: #f8fafc; border-radius: 15px;">
+                            <h5 class="mb-3">Analysis Details</h5>
+                            <p><strong>Processing Time:</strong> <span id="processingTime">2.4 seconds</span></p>
+                            <p><strong>Model Confidence:</strong> <span id="confidenceScore">94.8%</span></p>
+                            <p><strong>Image Quality:</strong> <span id="imageQuality">Optimal for analysis</span></p>
+                            <p><strong>Recommendation:</strong> <span id="recommendation">Consult with radiologist</span></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="predictionDisplay" class="prediction-result">
+                    <!-- Results will appear here -->
+                </div>
+                
+                <div class="text-center mt-4">
+                    <button class="btn btn-primary-custom me-3" id="analyzeAnother">
+                        <i class="fas fa-redo me-2"></i>Analyze Another Scan
+                    </button>
+                    <button class="btn btn-outline-primary" id="downloadReport">
+                        <i class="fas fa-download me-2"></i>Download Report
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="container-custom">
+            <h2 class="section-title">About NeuroVision AI</h2>
+            <div class="about-card">
+                <div class="mission-statement">
+                    <p><strong>Our Mission:</strong> To revolutionize brain tumor detection through artificial intelligence, making early diagnosis accessible, accurate, and efficient for healthcare professionals worldwide.</p>
+                </div>
+                
+                <div class="row align-items-center mb-5">
+                    <div class="col-lg-6">
+                        <h3 class="mb-4">Why NeuroVision AI?</h3>
+                        <p>Brain tumors are among the most challenging medical conditions to diagnose early. Traditional methods rely heavily on radiologist expertise and can be time-consuming. NeuroVision AI bridges this gap by providing:</p>
+                        <ul class="mt-3" style="list-style-type: none; padding-left: 0;">
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Rapid analysis in seconds instead of days</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> 94.8% validation accuracy rate</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Consistent, unbiased results</li>
+                            <li><i class="fas fa-check-circle text-success me-2"></i> Support for medical professionals, not replacement</li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="p-4" style="background: rgba(93, 106, 251, 0.05); border-radius: var(--border-radius);">
+                            <h4 class="mb-3">Our Technology</h4>
+                            <p>Powered by advanced Convolutional Neural Networks (CNN) trained on thousands of labeled MRI scans, our AI model can identify patterns and abnormalities that might be missed by the human eye.</p>
+                            <div class="mt-3">
+                                <span class="badge bg-primary me-2 p-2">TensorFlow</span>
+                                <span class="badge bg-success me-2 p-2">Deep Learning</span>
+                                <span class="badge bg-info me-2 p-2">Medical Imaging</span>
+                                <span class="badge bg-warning p-2">Healthcare AI</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 class="text-center mb-4">Our Core Values</h3>
+                <div class="values-grid">
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h5>Patient Privacy First</h5>
+                        <p>All data is anonymized and processed with strict HIPAA compliance. We believe in ethical AI that respects patient confidentiality.</p>
+                    </div>
+                    
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h5>Medical Collaboration</h5>
+                        <p>Our tool is designed to assist, not replace, medical professionals. We work alongside radiologists to improve diagnostic accuracy.</p>
+                    </div>
+                    
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <h5>Global Accessibility</h5>
+                        <p>We aim to make advanced tumor detection available to healthcare facilities worldwide, including underserved regions.</p>
+                    </div>
+                    
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h5>Continuous Improvement</h5>
+                        <p>Our models are regularly updated with new medical data to maintain and improve accuracy as medical knowledge advances.</p>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-5">
+                    <p class="lead">NeuroVision AI is committed to advancing healthcare through ethical, accurate, and accessible artificial intelligence solutions.</p>
+                    <a href="#detection" class="btn btn-primary-custom mt-3">
+                        <i class="fas fa-play me-2"></i>Try Our Detection Tool
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container-custom">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-brand">NeuroVision AI</div>
+                    <p>Advancing healthcare through artificial intelligence. Making early tumor detection accessible and accurate for medical professionals worldwide.</p>
+                    <div class="mt-3">
+                        <a href="#" class="text-white me-3"><i class="fab fa-github fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-linkedin fa-lg"></i></a>
+                        <a href="#" class="text-white"><i class="fas fa-envelope fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5 class="mb-3">Medical Resources</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none"><i class="fas fa-arrow-right me-2"></i> Brain Tumor Statistics</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none"><i class="fas fa-arrow-right me-2"></i> Early Detection Guidelines</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none"><i class="fas fa-arrow-right me-2"></i> MRI Protocol Standards</a></li>
+                        <li><a href="#" class="text-white text-decoration-none"><i class="fas fa-arrow-right me-2"></i> Clinical Research</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5 class="mb-3">Contact Information</h5>
+                    <p class="mb-2"><i class="fas fa-hospital me-2"></i> NeuroVision Medical AI Division</p>
+                    <p class="mb-2"><i class="fas fa-map-marker-alt me-2"></i> 123 Healthcare Innovation Drive</p>
+                    <p class="mb-2"><i class="fas fa-phone me-2"></i> +1 (555) 123-HEALTH</p>
+                    <p><i class="fas fa-envelope me-2"></i> contact@neurovision-ai.com</p>
+                </div>
+            </div>
+            
+            <div class="disclaimer">
+                <h6><i class="fas fa-exclamation-triangle me-2"></i> Medical Disclaimer</h6>
+                <p class="small mb-0">This AI tool is designed to assist medical professionals in brain tumor detection and is not a substitute for professional medical diagnosis. All findings should be reviewed and confirmed by a qualified radiologist. For educational and demonstration purposes only.</p>
+            </div>
+            
+            <hr class="bg-light my-4">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2023 NeuroVision AI. Advancing medical diagnostics through artificial intelligence.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Tumor Details Modal -->
+    <div class="tumor-modal" id="tumorModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeTumorModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">Glioma Brain Tumor</h2>
+                <p class="modal-subtitle" id="modalSubtitle">Tumors arising from glial cells in the brain or spinal cord</p>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Content will be populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
